@@ -267,3 +267,14 @@ body.light-mode section h2 {
     color: #38bdf8;
     margin-top: 15px;s
 }
+
+/* Scroll reveal animation */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacityn 0.8s ease, transform 0.8s ease;
+}
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
