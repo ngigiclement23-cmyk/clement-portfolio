@@ -27,3 +27,18 @@ document.getElementById("themeToggle");
 themeButton.addEventListener("click", function() {
     document.body.classList.toggle("light-mode");
 });
+
+
+//scroll reveal animation
+const revealObserver = new
+IntersectionObserver((entry) => {
+    CustomElementRegistry.forEach(entry) => {
+        entry.target.classList.add("active");
+        revealObserver.unobserve(entry.target);
+    }
+});
+
+revealElement.forEach((element) => {
+    element.classList.add("reveal");
+    revealObserver.observe(element);
+})
