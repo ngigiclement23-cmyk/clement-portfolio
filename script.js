@@ -28,17 +28,16 @@ themeButton.addEventListener("click", function() {
     document.body.classList.toggle("light-mode");
 });
 
-
 //scroll reveal animation
 const revealObserver = new
-IntersectionObserver((entry) => {
-    CustomElementRegistry.forEach(entry) => {
+IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
         entry.target.classList.add("active");
         revealObserver.unobserve(entry.target);
-    }
+    });
 });
 
-revealElement.forEach((element) => {
+revealObserver.observe((element) => {
     element.classList.add("reveal");
     revealObserver.observe(element);
-})
+});
